@@ -1,0 +1,113 @@
+<!DOCTYPE html>  <html lang="en">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />  
+  <title>Will you be my Valentine?</title>    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>    <style>  
+    body {  
+      margin: 0;  
+      min-height: 100vh;  
+      display: grid;  
+      place-items: center;  
+      background: radial-gradient(circle at top, #ffeef6, #ffd6e7);  
+      font-family: system-ui, sans-serif;  
+    }  
+  
+    .card {  
+      background: #ffffffcc;  
+      padding: 24px;  
+      border-radius: 20px;  
+      text-align: center;  
+      box-shadow: 0 15px 40px rgba(0,0,0,.15);  
+      width: min(700px, 90vw);  
+    }  
+  
+    h1 { font-size: 36px; }  
+  
+    .button-zone {  
+      position: relative;  
+      height: 140px;  
+    }  
+  
+    button {  
+      position: absolute;  
+      top: 50%;  
+      transform: translateY(-50%);  
+      padding: 14px 24px;  
+      font-size: 18px;  
+      font-weight: bold;  
+      border-radius: 999px;  
+      border: none;  
+      cursor: pointer;  
+    }  
+  
+    #yesBtn {  
+      left: 20%;  
+      background: #ff3b7a;  
+      color: white;  
+    }  
+  
+    #noBtn {  
+      left: 60%;  
+      background: #e5e7eb;  
+    }  
+  
+    .result {  
+      display: none;  
+      margin-top: 20px;  
+      animation: pop .3s ease;  
+    }  
+  
+    @keyframes pop {  
+      from { opacity: 0; transform: scale(.95); }  
+      to { opacity: 1; transform: scale(1); }  
+    }  
+  </style>  </head>  <body>  <canvas id="confettiCanvas" style="position:fixed;inset:0;pointer-events:none"></canvas>
+
+<main class="card">  
+  <h1>Asmita, will you be my Valentine? ❤️</h1>    <section class="button-zone" id="zone">  
+    <button id="yesBtn">Yes</button>  
+    <button id="noBtn">No</button>  
+  </section>    <section class="result" id="result">  
+    <h2>YAY! 🎉</h2>  
+    <p style="font-size:20px;color:#ff1f68;font-weight:600;">  
+      I’ve missed you so much 💖 <br>  
+      When we meet, I want every moment to be just us — close, loving, and unforgettable 🥰 and  
+I will fuck you when we meet and satisfy you like last time and  I will continue fuck you  5 hours for this time  
+    </p>  <img src="https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif"  
+     style="width:300px;margin-top:10px">
+
+  </section>  
+</main>  <!-- 🎵 Background Music -->  <audio id="bgMusic" loop>  
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">  
+</audio>  <script>  
+  const yesBtn = document.getElementById("yesBtn");  
+  const noBtn = document.getElementById("noBtn");  
+  const zone = document.getElementById("zone");  
+  const result = document.getElementById("result");  
+  const music = document.getElementById("bgMusic");  
+  
+  const canvas = document.getElementById("confettiCanvas");  
+  const confettiInstance = confetti.create(canvas, { resize: true });  
+  
+  function runConfetti() {  
+    confettiInstance({  
+      particleCount: 250,  
+      spread: 120,  
+      startVelocity: 55,  
+      origin: { x: 0.5, y: 0.6 }  
+    });  
+  }  
+  
+  yesBtn.onclick = () => {  
+    zone.style.display = "none";  
+    result.style.display = "block";  
+    music.play();  
+    runConfetti();  
+  };  
+  
+  noBtn.onmouseover = () => {  
+    noBtn.style.left = Math.random() * 70 + "%";  
+    noBtn.style.top = Math.random() * 60 + "%";  
+  };  
+</script>  </body>  
+</html>
